@@ -8,6 +8,7 @@ type Question = {
   value: number;
   question: string;
   answer: string;
+  imageUrl: string;
 };
 
 type Team = {
@@ -74,6 +75,7 @@ function parseCSV(csv: string): Question[] {
     value: Number(row[2]?.trim() || 0),
     question: row[3]?.trim() || "",
     answer: row[4]?.trim() || "",
+    imageUrl: row[5]?.trim() || "",
   }));
 }
 
@@ -699,6 +701,16 @@ export default function Home() {
                   <div className="inline-block bg-white text-blue-900 font-black text-xl px-5 py-2 rounded-full mb-5 ml-2">
                     WRONG ANSWER — -$
                     {incorrectPoints}
+                  </div>
+                )}
+
+                {selectedQuestion.imageUrl && (
+                  <div className="mb-8 flex justify-center">
+                    <img
+                      src={selectedQuestion.imageUrl}
+                      alt="Question image"
+                      className="max-h-[45vh] max-w-full rounded-xl object-contain border-2 border-white/30"
+                    />
                   </div>
                 )}
 
